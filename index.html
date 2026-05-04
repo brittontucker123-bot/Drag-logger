@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drag Logger</title>
+
+<style>
+body { font-family: Arial; background:#0b0b0b; color:#fff; margin:0; padding:12px; }
+h2 { text-align:center; }
+
+input {
+  width:100%; padding:10px; margin:6px 0;
+  border-radius:8px; border:none;
+}
+
+button {
+  width:100%; padding:12px;
+  background:#28a745; color:white;
+  border:none; border-radius:8px;
+  font-size:16px;
+}
+
+.card {
+  background:#1c1c1c;
+  padding:10px;
+  margin:10px 0;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🏁 Drag Logger</h2>
+
+<input id="et" placeholder="1/8 ET">
+<input id="mph" placeholder="MPH">
+<input id="sixty" placeholder="60 ft">
+<input id="rpm" placeholder="Launch RPM">
+<input id="notes" placeholder="Notes">
+
+<button onclick="save()">Save Run</button>
+
+<div id="list"></div>
+
+<script>
+let runs = JSON.parse(localStorage.getItem("runs") || "[]");
+
+function save(){
+  runs.unshift({
+    et: et.value,
+    mph: mph.value,
+    sixty: sixty.value,
+    rpm: rpm.value,
+    notes: notes.value,
+    time: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("runs", JSON.stringify(runs));
+
+  et.value = mph.value = sixty.value = rpm.value = notes.value = "";
+  render();
+}
+
+function render(){
+  list.innerHTML = "";
+
+  runs.forEach(r => {
+    list.innerHTML += `
+      <div class="card">
+        <b>${r.et} @ ${r.mph} mph</b><br>
+        60ft: ${r.sixty} | RPM: ${r.rpm}<br>
+        📝 ${r.notes}<br>
+        <small>${r.time}</small>
+      </div>
+    `;
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
